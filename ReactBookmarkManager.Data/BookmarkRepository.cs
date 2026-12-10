@@ -43,16 +43,15 @@ namespace ReactBookmarkManager.Data
         {
             using var context = new BookmarkManagerDataContext(_connectionString);
             return context.Bookmarks
-             .GroupBy(b => b.Url)
-             .Select(g => new TopBookmark
-             {
-                 Url = g.Key,
-                 Count = g.Count()
-             })
-             .OrderByDescending(x => x.Count)
-             .Take(5)
-             .ToList();
-
+                .GroupBy(b => b.Url)
+                .Select(g => new TopBookmark
+                {
+                    Url = g.Key,
+                    Count = g.Select(b => b.UserId).Distinct().Count()
+                })
+                .OrderByDescending(x => x.Count)
+                .Take(5)
+                .ToList();
         }
     }
 }
