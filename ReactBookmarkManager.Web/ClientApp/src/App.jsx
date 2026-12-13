@@ -8,6 +8,7 @@ import MyBookmarks from './Pages/MyBookmarks';
 import AddBookmark from './Pages/AddBookmark';
 import Logout from './Pages/Logout';
 import AuthProvider from './AuthContext';
+import Authorize from './components/Authorize';
 
 const App = () => {
     return (
@@ -17,9 +18,9 @@ const App = () => {
                     <Route path='/' element={<Home />} />
                     <Route path='/signup' element={<Signup />} />
                     <Route path='/login' element={<Login />} />
-                    <Route path='/my-bookmarks' element={<MyBookmarks />} />
-                    <Route path='/add-bookmark' element={<AddBookmark />} />
-                    <Route path='/logout' element={<Logout />} />
+                    <Route path='/my-bookmarks' element={<Authorize> <MyBookmarks /> </Authorize>} />
+                    <Route path='/add-bookmark' element={<Authorize><AddBookmark /></Authorize>} />
+                    <Route path='/logout' element={<Authorize><Logout /></Authorize>} />
                 </Routes>
             </Layout>
         </AuthProvider>

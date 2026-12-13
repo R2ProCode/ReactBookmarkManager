@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ReactBookmarkManager.Data;
 
@@ -14,6 +15,7 @@ namespace ReactBookmarkManager.Web.Controllers
             _connectionString = configuration.GetConnectionString("ConStr");
         }
 
+        [Authorize]
         [HttpPost("add")]
         public void AddBookmark(Bookmark bookmark)
         {
@@ -21,6 +23,7 @@ namespace ReactBookmarkManager.Web.Controllers
             repo.Add(bookmark);
         }
 
+        [Authorize]
         [HttpPost("update")]
         public void UpdateBookmark(Bookmark bookmark)
         {
@@ -28,6 +31,7 @@ namespace ReactBookmarkManager.Web.Controllers
             repo.Update(bookmark);
         }
 
+        [Authorize]
         [HttpPost("delete")]
         public void DeleteBookmark(Bookmark bookmark)
         {
@@ -35,6 +39,7 @@ namespace ReactBookmarkManager.Web.Controllers
             repo.Delete(bookmark);  
         }
 
+        [Authorize]
         [HttpGet("getuserbookmarks")]
         public List<Bookmark> GetUserBookmarks(int userId)
         {
