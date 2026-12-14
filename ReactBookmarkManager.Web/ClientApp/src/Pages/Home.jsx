@@ -28,7 +28,7 @@ const Home = () => {
                     <tbody>
                         {topBookmarks.map(b => (
                             <tr key={b.url}>
-                                <td><Link to={b.url} target="_blank" rel="noreferrer">{b.url}</Link></td>
+                                <td><a href={b.url} target="_blank" rel="noreferrer">{b.url}</a></td>
                                 <td>{b.count}</td>
                             </tr>
                         ))}

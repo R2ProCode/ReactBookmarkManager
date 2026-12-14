@@ -2,14 +2,14 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../AuthContext";
 import axios from "axios";
-import BookmarkRow from '../Components/BookmarkRow';
+import BookmarkRow from '../components/BookmarkRow';
 
 const MyBookmarks = () => {
     const [bookmarks, setBookmarks] = useState([]);
     const { user } = useAuth();
 
     const getBookmarks = async () => {
-        const { data } = await axios.get(`/api/bookmarks/getuserbookmarks?userId=${user.id}`);
+        const { data } = await axios.get(`/api/bookmarks/getuserbookmarks`);
         setBookmarks(data);
     };
 

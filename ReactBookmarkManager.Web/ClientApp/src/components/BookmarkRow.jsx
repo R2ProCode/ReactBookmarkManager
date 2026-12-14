@@ -18,25 +18,28 @@ const BookmarkRow = ({ bookmark, getBookmarks }) => {
 
     const onUpdateClick = async () => {
         await axios.post("/api/bookmarks/update", { ...bookmark, title });
+        await getBookmarks();
         setEditMode(false);
-        getBookmarks();
     };
 
     const onDeleteClick = async () => {
         await axios.post("/api/bookmarks/delete", bookmark);
-        getBookmarks();
+        await getBookmarks();
     };
 
     return (
         <tr>
             <td>
-                {editMode ? (
-                    <input type="text" className="form-control" value={title} onChange={(e) => setTitle(e.target.value)} />) : (
-                    bookmark.title
-                )}
+                {!editMode && bookmark.title}
+                {editMode &&
+                    <input type="text"
+                        className="form-control"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)} />
+                }
             </td>
             <td>
-                <Link to={bookmark.url} target="_blank" rel="noreferrer">{bookmark.url}</Link>
+                <a href={bookmark.url} target="_blank" rel="noreferrer">{bookmark.url}</a>
             </td>
             <td>
                 {editMode ? (

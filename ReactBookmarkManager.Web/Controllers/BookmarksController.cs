@@ -20,6 +20,7 @@ namespace ReactBookmarkManager.Web.Controllers
         public void AddBookmark(Bookmark bookmark)
         {
             var repo = new BookmarkRepository(_connectionString);
+            bookmark.UserId = GetCurrentUser().Id;
             repo.Add(bookmark);
         }
 
@@ -27,7 +28,12 @@ namespace ReactBookmarkManager.Web.Controllers
         [HttpPost("update")]
         public void UpdateBookmark(Bookmark bookmark)
         {
+            var user = GetCurrentUser();
             var repo = new BookmarkRepository(_connectionString);
+            if (bookmark.UserId != user.Id)
+            {
+                return;
+            }
             repo.Update(bookmark);
         }
 
@@ -35,16 +41,21 @@ namespace ReactBookmarkManager.Web.Controllers
         [HttpPost("delete")]
         public void DeleteBookmark(Bookmark bookmark)
         {
+            var user = GetCurrentUser();
             var repo = new BookmarkRepository(_connectionString);
-            repo.Delete(bookmark);  
+            if (bookmark.UserId != user.Id)
+            {
+                return;
+            }
+            repo.Delete(bookmark);
         }
 
         [Authorize]
         [HttpGet("getuserbookmarks")]
-        public List<Bookmark> GetUserBookmarks(int userId)
+        public List<Bookmark> GetUserBookmarks()
         {
             var repo = new BookmarkRepository(_connectionString);
-            return repo.GetUserBookmarks(userId);
+            return repo.GetUserBookmarks(GetCurrentUser().Id);
         }
 
         [HttpGet("gettopfive")]
@@ -52,6 +63,13 @@ namespace ReactBookmarkManager.Web.Controllers
         {
             var repo = new BookmarkRepository(_connectionString);
             return repo.GetTopFive();
+        }
+
+        private User GetCurrentUser()
+        {
+            var userRepo = new UserRepository(_connectionString);
+            var user = userRepo.GetByEmail(User.Identity.Name);
+            return user;
         }
     }
 }

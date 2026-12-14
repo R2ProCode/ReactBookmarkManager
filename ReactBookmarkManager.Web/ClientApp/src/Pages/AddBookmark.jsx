@@ -11,7 +11,7 @@ const AddBookmark = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        await axios.post("/api/bookmarks/add", { title, url, userId: user.id });
+        await axios.post("/api/bookmarks/add", { title, url });
         navigate("/my-bookmarks");
     };
 
